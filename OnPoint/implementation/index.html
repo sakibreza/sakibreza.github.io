@@ -202,12 +202,12 @@
       <ol>
         <li><a href="#overview">Overview &amp; pipeline</a></li>
         <li><a href="#problem">Problem definition (POTAL)</a></li>
-        <li><a href="#phase1">Phase 1 — Data &amp; features</a></li>
-        <li><a href="#phase2">Phase 2 — Offline teacher</a></li>
-        <li><a href="#phase3">Phase 3 — Pseudo labels</a></li>
-        <li><a href="#phase4">Phase 4 — Online student architecture</a></li>
-        <li><a href="#phase5">Phase 5 — Losses &amp; training</a></li>
-        <li><a href="#phase6">Phase 6 — Inference &amp; evaluation</a></li>
+        <li><a href="#phase1">Phase 1: Data &amp; features</a></li>
+        <li><a href="#phase2">Phase 2: Offline teacher</a></li>
+        <li><a href="#phase3">Phase 3: Pseudo labels</a></li>
+        <li><a href="#phase4">Phase 4: Online student architecture</a></li>
+        <li><a href="#phase5">Phase 5: Losses &amp; training</a></li>
+        <li><a href="#phase6">Phase 6: Inference &amp; evaluation</a></li>
         <li><a href="#baseline">Distillation-free baseline</a></li>
         <li><a href="#hyperparams">Hyperparameters</a></li>
         <li><a href="#environment">Environment &amp; seeds</a></li>
@@ -250,7 +250,7 @@
     </section>
 
     <section id="phase1">
-      <h2>3. Phase 1 — Data &amp; features</h2>
+      <h2>3. Phase 1: Data &amp; features</h2>
 
       <h3>3.1 Datasets</h3>
       <table>
@@ -314,14 +314,14 @@
     </section>
 
     <section id="phase2">
-      <h2>4. Phase 2 — Offline teacher</h2>
+      <h2>4. Phase 2: Offline teacher</h2>
 
       <div class="step">
         <span class="step-num">Step 4.1</span>
         <h3>Choose backbone</h3>
         <ul>
           <li><strong>THUMOS'14 (sparse actions):</strong> train HR-Pro with point labels. Use repo defaults.</li>
-          <li><strong>EGTEA / HOI4D-O (dense/procedural):</strong> train TSASPC — stages=4, layers=10, feature maps=64, feature dim=2048, batch=8, lr=0.0005.</li>
+          <li><strong>EGTEA / HOI4D-O (dense/procedural):</strong> train TSASPC: stages=4, layers=10, feature maps=64, feature dim=2048, batch=8, lr=0.0005.</li>
         </ul>
       </div>
 
@@ -343,7 +343,7 @@
     </section>
 
     <section id="phase3">
-      <h2>5. Phase 3 — Generate pseudo labels for online training</h2>
+      <h2>5. Phase 3: Generate pseudo labels for online training</h2>
 
       <h3>THUMOS'14 (HR-Pro)</h3>
       <ol>
@@ -360,12 +360,12 @@
         <li>Align pseudo segments and CAS slices to each sliding window as above.</li>
       </ol>
 
-      <h3>Anchor–pseudo matching (instance supervision)</h3>
+      <h3>Anchor-pseudo matching (instance supervision)</h3>
       <p>Follow OAT's anchor assignment: match each pseudo segment to anchors in the current window by temporal IoU / center overlap. Positive anchors receive classification + regression targets from the matched pseudo segment (same protocol as fully supervised OAT, but labels come from teacher).</p>
     </section>
 
     <section id="phase4">
-      <h2>6. Phase 4 — Online student architecture</h2>
+      <h2>6. Phase 4: Online student architecture</h2>
       <p>At each timestep t, form window X<sub>t</sub> ∈ ℝ<sup>W×D</sup> from the last W feature vectors. Pass through:</p>
 
       <h3>6.1 Transformer encoder (from OAT)</h3>
@@ -420,7 +420,7 @@
       <h3>6.6 Anchor-level point prediction (new)</h3>
       <p>For each anchor, two two-layer MLP heads (ReLU between layers), input = anchor embedding ∈ ℝ<sup>D</sup>:</p>
       <ul>
-        <li><strong>Classification:</strong> cross-entropy — does this anchor contain a point label, and which class?</li>
+        <li><strong>Classification:</strong> cross-entropy: does this anchor contain a point label, and which class?</li>
         <li><strong>Regression:</strong> predict normalized distance d̂ = |c<sub>a</sub> − p| / l<sub>a</sub> (anchor center, point time, anchor length).</li>
       </ul>
       <div class="formula">L<sub>pnt</sub> = L<sub>pc</sub> + L<sub>pr</sub>, &nbsp; L<sub>pr</sub> = (1/N<sub>p</sub>) Σ |d̂<sub>j</sub> − |c<sub>a</sub> − p<sub>j</sub>| / l<sub>a</sub>|</div>
@@ -428,7 +428,7 @@
     </section>
 
     <section id="phase5">
-      <h2>7. Phase 5 — Losses &amp; training</h2>
+      <h2>7. Phase 5: Losses &amp; training</h2>
 
       <h3>7.1 Total objective</h3>
       <div class="formula">L<sub>total</sub> = α·L<sub>ins</sub> + β·L<sub>cass</sub> + γ·L<sub>ant</sub> + δ·L<sub>pnt</sub></div>
@@ -450,7 +450,7 @@
     </section>
 
     <section id="phase6">
-      <h2>8. Phase 6 — Inference &amp; evaluation</h2>
+      <h2>8. Phase 6: Inference &amp; evaluation</h2>
 
       <h3>8.1 Online inference</h3>
       <ol>
